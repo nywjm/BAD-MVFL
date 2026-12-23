@@ -1,0 +1,28 @@
+{
+  "dataset": "TR-OP",
+  "views": [
+    "screenshot",
+    "URL and HTML"
+  ],
+  "input_dims": [
+    512,
+    128
+  ],
+  "train": 6235,
+  "trusted_counts": [
+    225,
+    109
+  ],
+  "dev": 1887,
+  "test_counts": [
+    754,
+    666
+  ],
+  "seeds": [
+    6105,
+    1266101,
+    1266102,
+    1266103,
+    1266104
+  ]
+}
