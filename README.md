@@ -1,4 +1,4 @@
-# Backdoor Defense in Vertical Federated Learning via Cross-Party Contextual Risk Minimization
+# BAD-MVFL: Backdoor Attack Defense for Multimodal Vertical Federated Learning Based on Cross-Party Contextual Risk Minimization
 
 This repository contains the server-side defense, a local training example and audit scripts for the two security tasks in our study. In each sampled context the server replaces one party's representation, retains the other slots and keeps the anchor's label. It minimizes the largest sampled loss within each direction, then averages over directions. Class-mass correction accounts for the added positive supervision. At inference the classifier uses the original aligned inputs.
 
