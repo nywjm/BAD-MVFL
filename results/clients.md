@@ -1,6 +1,6 @@
 # Client-count extension · LFBA only
 
-The K=2 rows are reused from the fixed-seed comparison. K=4 and K=8 use finer feature partitions, not extra modalities. A single seed per dataset. BadVFL-adapted and ShadowVFL-norm, where shown, denote the study's adapter and additional-information condition.
+The K=2 rows are reused from the fixed-seed comparison. K=4 and K=8 use finer feature partitions, not extra modalities. Each task uses one seed (TR-OP: 6105; KronoDroid: 7104). Compare methods at the same K: finer partitions also change how many features the malicious party holds.
 
 Regenerate with `python verify_results.py --view clients`.
 
