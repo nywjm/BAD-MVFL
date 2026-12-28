@@ -6,7 +6,18 @@ Ordinary and trusted entities are disjoint. Membership is fixed across seeds. Th
 
 - The original two local MLPs have widths 320/160/80/40 and 500/250/125/60 with ReLU. The fusion MLP is 100/64/2, with ReLU after its first layer.
 - Ordinary batch size 256; three Adam optimizers for two parties and a server (lr 0.001, no weight decay). One epoch of ordinary CE is included in the 100 epochs. From epoch 2 the risk branch uses ordinary/trusted direct weights 0.25/0.50 and contextual weights 0.125 each. This specifies server supervision, not identical client behavior across attacks.
-- Anchors have label 1. Per anchor, sample eight distinct ordinary donors, never itself. Replace one received slot at a time using the same donors across directions. Maximize sampled loss within direction, average over directions and anchors, and preserve the nominal class weights via correction. Donor gradients flow. No extra contexts are required at inference.
+- Anchors have label 1. For each anchor, sample eight
+  distinct donors from the ordinary batch, excluding
+  the anchor itself. Replace one received representation
+  at a time and use the same donors across directions.
+  Take the maximum sampled cross-entropy loss within
+  each direction and average these maxima across
+  directions. Average anchor risks separately for the
+  trusted and ordinary sources. Minimize the joint
+  objective with nominal class-mass correction.
+  Gradients propagate through both anchor and donor
+  representations. No additional contexts are required
+  at inference.
 - For K=4 or 8, divide each original view into K/2 contiguous blocks (floor boundaries). Keep the total embedding width 100. These blocks are not new modalities. Only LFBA was evaluated in this extension; the available affected coordinates vary by block. The K=2 rows are shared with the default seed, not new repetitions.
 
 ### Direction names and reference code
